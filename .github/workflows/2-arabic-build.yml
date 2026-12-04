@@ -20,15 +20,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: RSA debug signing key
+      - name: Fixed debug signing key (from repo secrets, so updates install in place)
+        env:
+          KS_B64: ${{ secrets.COGO_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.COGO_KEYSTORE_PASS }}
         run: |
           mkdir -p "$HOME/.android"
           rm -f "$HOME/.android/debug.keystore"
-          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storetype PKCS12 \
-            -storepass android -alias androiddebugkey -keypass android \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=CodeOnTheGo Arabic Debug,O=Mo,C=EG"
-          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android | grep -E "Alias name|Signature algorithm" || true
+          echo "$KS_B64" | base64 -d > "$HOME/.android/debug.keystore"
+          # the debug config expects password "android": re-wrap the key with it
+          keytool -importkeystore -srckeystore "$HOME/.android/debug.keystore" -srcstoretype PKCS12 -srcstorepass "$KS_PASS" \
+            -destkeystore "$HOME/.android/debug2.keystore" -deststoretype PKCS12 -deststorepass android -destkeypass android \
+            -srcalias androiddebugkey -destalias androiddebugkey -srckeypass "$KS_PASS" -noprompt
+          mv "$HOME/.android/debug2.keystore" "$HOME/.android/debug.keystore"
+          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android | grep -E "Alias name|SHA256"
 
       - uses: gradle/actions/setup-gradle@v4
 
