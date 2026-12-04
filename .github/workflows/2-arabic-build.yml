@@ -51,7 +51,7 @@ jobs:
         run: ./gradlew :app:assetsDownloadDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx4g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
 
       - name: Build V8 debug APK
-        run: ./gradlew :app:assembleV8Debug --no-daemon -x assetsDownloadDebug -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED" -Dkotlin.daemon.jvm.options="-Xmx3g"
+        run: ./gradlew :app:assembleV8Debug --no-daemon -x assetsDownloadDebug --stacktrace -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED" -Dkotlin.daemon.jvm.options="-Xmx3g"
 
       - name: List APKs
         run: |
