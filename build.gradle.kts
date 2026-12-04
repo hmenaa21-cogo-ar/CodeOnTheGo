@@ -40,20 +40,6 @@ import java.util.zip.ZipFile
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
-// The SonarQube Gradle plugin puts part of BouncyCastle on the build classpath but not the
-// bcutil module, so AGP's signing validation fails on CI with a NoClassDefFoundError for
-// org/bouncycastle/asn1/edec/EdECObjectIdentifiers. Adding bcutil (and bcprov) restores it.
-buildscript {
-	repositories {
-		google()
-		mavenCentral()
-	}
-	dependencies {
-		classpath("org.bouncycastle:bcprov-jdk18on:1.79")
-		classpath("org.bouncycastle:bcutil-jdk18on:1.79")
-	}
-}
-
 plugins {
 	id("build-logic.root-project")
 	alias(libs.plugins.android.application) apply false
@@ -81,6 +67,11 @@ buildscript {
 		classpath(libs.android.r8)
 		classpath(libs.kotlin.gradle.plugin)
 		classpath(libs.nav.safe.args.gradle.plugin)
+		// R8 (pinned above) and the SonarQube plugin both touch BouncyCastle, but the plugin only
+		// brings part of it, so signing validation dies with a NoClassDefFoundError for
+		// org/bouncycastle/asn1/edec/EdECObjectIdentifiers. Supply both modules explicitly.
+		classpath("org.bouncycastle:bcprov-jdk18on:1.79")
+		classpath("org.bouncycastle:bcutil-jdk18on:1.79")
 	}
 }
 
