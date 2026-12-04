@@ -1,0 +1,54 @@
+name: Build Arabic APK (arm64)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/ndk /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Dummy google-services.json (analytics disabled, build only)
+        run: |
+          cat > app/google-services.json <<'JSON'
+          {
+            "project_info": {"project_number": "000000000000", "project_id": "cogo-arabic-local", "storage_bucket": "cogo-arabic-local.appspot.com"},
+            "client": [{
+              "client_info": {"mobilesdk_app_id": "1:000000000000:android:0000000000000000", "android_client_info": {"package_name": "com.itsaky.androidide"}},
+              "oauth_client": [],
+              "api_key": [{"current_key": "AIzaSyDUMMYDUMMYDUMMYDUMMYDUMMYDUMMY000"}],
+              "services": {"appinvite_service": {"other_platform_oauth_client": []}}
+            }],
+            "configuration_version": "1"
+          }
+          JSON
+
+      - name: Download assets
+        run: ./gradlew :app:assetsDownloadDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx4g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
+
+      - name: Build V8 debug APK
+        run: ./gradlew :app:assembleV8Debug --no-daemon -x assetsDownloadDebug -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED" -Dkotlin.daemon.jvm.options="-Xmx3g"
+
+      - name: List APKs
+        run: find app/build/outputs -name '*.apk' -exec ls -lh {} \;
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cogo-arabic-apk
+          path: app/build/outputs/apk/**/*.apk
+          compression-level: 0
+          retention-days: 7
