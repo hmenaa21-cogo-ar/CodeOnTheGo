@@ -16,7 +16,6 @@
 
 	<ImageView
 		android:id="@+id/icon"
-		android:importantForAccessibility="no"
 		android:layout_width="25dp"
 		android:layout_height="25dp"
 		android:layout_marginEnd="8dp"

@@ -69,7 +69,6 @@
 
   <ImageView
     android:id="@+id/scrollIndicator"
-    android:importantForAccessibility="no"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:importantForAccessibility="no"
