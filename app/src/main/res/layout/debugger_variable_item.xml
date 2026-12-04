@@ -29,6 +29,7 @@
 
 	<ImageView
 		android:id="@+id/icon"
+		android:importantForAccessibility="no"
 		android:layout_width="20dp"
 		android:layout_height="20dp"
 		android:importantForAccessibility="no"
@@ -68,6 +69,7 @@
 
 	<ImageView
 		android:id="@+id/edit"
+		android:contentDescription="@string/cd_edit_variable"
 		android:layout_width="20dp"
 		android:layout_height="20dp"
 		android:src="@drawable/edit"

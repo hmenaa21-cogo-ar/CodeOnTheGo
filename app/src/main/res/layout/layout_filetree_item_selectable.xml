@@ -13,6 +13,7 @@
 
     <ImageView
         android:id="@+id/filetree_chevron"
+        android:contentDescription="@string/cd_expand_collapse_folder"
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:src="@drawable/ic_chevron_right"
@@ -27,6 +28,7 @@
 
     <ImageView
         android:id="@+id/filetree_icon"
+        android:importantForAccessibility="no"
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:layout_marginStart="8dp"

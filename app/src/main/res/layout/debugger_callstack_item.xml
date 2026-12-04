@@ -9,6 +9,7 @@
 
 	<ImageView
 		android:id="@+id/indicator"
+		android:importantForAccessibility="no"
 		android:layout_width="20dp"
 		android:layout_height="20dp"
 		android:rotation="180"

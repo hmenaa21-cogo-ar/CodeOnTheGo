@@ -42,6 +42,7 @@
 
 	<ImageView
 		android:id="@+id/statusIcon"
+		android:contentDescription="@string/cd_file_change_status"
 		android:layout_width="16dp"
 		android:layout_height="16dp"
 		android:layout_marginStart="8dp"

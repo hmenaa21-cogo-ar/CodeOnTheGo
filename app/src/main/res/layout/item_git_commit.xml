@@ -51,6 +51,7 @@
 
     <ImageView
         android:id="@+id/img_commit_status"
+        android:importantForAccessibility="no"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"

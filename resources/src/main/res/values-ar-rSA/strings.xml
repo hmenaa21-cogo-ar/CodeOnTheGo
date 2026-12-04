@@ -1515,4 +1515,9 @@
         <item>@string/sort_by_created</item>
         <item>@string/sort_by_modified</item>
     </string-array>
+    <string name="cd_edit_variable">تعديل قيمة المتغير</string>
+    <string name="cd_current_branch">الفرع الحالي</string>
+    <string name="cd_file_change_status">حالة تغيير الملف</string>
+    <string name="cd_expand_collapse_folder">توسيع أو طي المجلد</string>
+    <string name="cd_selected_item">محدد</string>
 </resources>

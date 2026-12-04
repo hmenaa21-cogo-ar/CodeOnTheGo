@@ -21,6 +21,7 @@
 
 		<ImageView
 			android:id="@+id/imgBranchIcon"
+			android:importantForAccessibility="no"
 			android:layout_width="20dp"
 			android:layout_height="20dp"
 			android:importantForAccessibility="no"
@@ -29,6 +30,7 @@
 
 		<ImageView
 			android:id="@+id/ivActiveCheck"
+			android:contentDescription="@string/cd_current_branch"
 			android:layout_width="20dp"
 			android:layout_height="20dp"
 			android:importantForAccessibility="no"
