@@ -58,6 +58,16 @@ jobs:
       - name: Build V8 debug APK
         run: ./gradlew :app:assembleV8Debug --no-daemon -x assetsDownloadDebug --stacktrace -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED" -Dkotlin.daemon.jvm.options="-Xmx3g"
 
+      - name: Re-sign APK with the fixed key
+        run: |
+          AS=$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/apksigner | sort -V | tail -1)
+          echo "apksigner: $AS"
+          for f in $(find app/build/outputs -name '*.apk'); do
+            "$AS" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android \
+              --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true "$f"
+            "$AS" verify --print-certs "$f" | grep -E "Verifies|SHA-256"
+          done
+
       - name: List APKs
         run: |
           find app/build/outputs -name '*.apk' -exec ls -lh {} \;
